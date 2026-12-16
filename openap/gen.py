@@ -15,10 +15,10 @@ Examples::
     df_de = trajgen.descent(dt=10, cas_const_de=280, mach_const_de=0.78, alt_cr=35000)
     df_de = trajgen.descent(dt=10, random=True)
 
-    df_cr = trajgen.cruise(dt=60, range_cr=2000, alt_cr=35000, m_cr=0.78)
+    df_cr = trajgen.cruise(dt=60, range_cr=2000, alt_cr=35000, mach_cr=0.78)
     df_cr = trajgen.cruise(dt=60, random=True)
 
-    df_all = trajgen.complete(dt=10, alt_cr=35000, m_cr=0.78,
+    df_all = trajgen.complete(dt=10, alt_cr=35000, mach_cr=0.78,
                                 cas_const_cl=280, mach_const_cl=0.78,
                                 cas_const_de=280, mach_const_de=0.78)
     df_all = trajgen.complete(dt=10, random=True)
@@ -415,13 +415,16 @@ class FlightGenerator:
         random = kwargs.get("random", False)
 
         if random:
-            distance = kwargs.get(
-                "range_cr",
-                self.rng.uniform(
-                    self.wrap.cruise_range()["minimum"],
-                    self.wrap.cruise_range()["maximum"],
+            # range_cr is in km, while distance is used in m below.
+            distance = (
+                kwargs.get(
+                    "range_cr",
+                    self.rng.uniform(
+                        self.wrap.cruise_range()["minimum"],
+                        self.wrap.cruise_range()["maximum"],
+                    ),
                 )
-                * 1000,
+                * 1000
             )
 
             alt_cr = kwargs.get(
@@ -442,8 +445,8 @@ class FlightGenerator:
                 ),
             )
         else:
-            distance = kwargs.get(
-                "range_cr", self.wrap.cruise_range()["default"] * 1000
+            distance = (
+                kwargs.get("range_cr", self.wrap.cruise_range()["default"]) * 1000
             )
             mach_cr = kwargs.get("mach_cr", self.wrap.cruise_mach()["default"])
             alt_cr = kwargs.get(
