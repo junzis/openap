@@ -5,6 +5,15 @@ from openap._plot import get_pyplot
 from openap.extra import fuzzy
 
 
+def _as_float_array(values) -> np.ndarray:
+    """A float numpy array: numpy reductions (np.mean in phaselabel) fail on
+    the pyarrow-backed arrays of pandas 3 with recent pyarrow versions."""
+    to_numpy = getattr(values, "to_numpy", None)
+    if to_numpy is not None:  # pandas Series and extension arrays
+        return to_numpy(dtype=float, na_value=np.nan)
+    return np.asarray(values, dtype=float)
+
+
 class FlightPhase:
     """Fuzzy logic flight phase identification."""
 
@@ -51,7 +60,12 @@ class FlightPhase:
             spd: True airspeed (unit: kt).
             roc: Rate of climb (unit: ft/min). Negative for descent.
 
+        Any array-like is accepted (lists, numpy arrays, pandas Series,
+        including pyarrow-backed ones): the values are converted to float
+        numpy arrays, missing values to NaN.
+
         """
+        ts, alt, spd, roc = (_as_float_array(x) for x in (ts, alt, spd, roc))
         self.ts = ts - ts[0]
         self.alt = alt
         self.spd = spd
