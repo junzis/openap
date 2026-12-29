@@ -1,7 +1,7 @@
 
 import numpy as np
 
-from . import prop
+from . import aero, prop
 
 
 def from_range(
@@ -28,7 +28,8 @@ def from_range(
     """
     ac = prop.aircraft(typecode, **kwargs)
 
-    range_fraction = distance / ac["cruise"]["range"]
+    distance_km = distance * aero.nm / 1000  # the range in the data files is in km
+    range_fraction = distance_km / ac["cruise"]["range"]
     range_fraction = np.clip(range_fraction, 0.2, 1)
 
     max_fuel_weight = ac["mfc"] * 0.8025  # L->kg
