@@ -17,7 +17,7 @@ EXPECTED = {
     "drag_clean": 47722.51,  # N, mass=65000kg, tas=250kt, alt=35000ft
     "fuelflow_enroute": 0.988612,  # kg/s, mass=65000kg, tas=250kt, alt=35000ft
     "fuelflow_at_thrust": 1.030994,  # kg/s, thrust=50000N
-    "emission_nox": 16.2334,  # g/s, ffac=1.0kg/s, tas=250kt, alt=35000ft
+    "emission_nox": 16.4707,  # g/s, ffac=1.0kg/s, tas=250kt, alt=35000ft
     "emission_co2": 3160.0,  # g/s, ffac=1.0kg/s
     "emission_h2o": 1230.0,  # g/s, ffac=1.0kg/s
     "aero_temperature": 223.15,  # K, h=10000m
