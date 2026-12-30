@@ -48,12 +48,12 @@ class Emission(EmissionBase):
         b = self.backend
 
         M = self.aero.tas2mach(tas * self.aero.kts, alt * self.aero.ft, dT=dT)
-        beta = b.exp(0.2 * (M**2))
-        theta = (self.aero.temperature(alt * self.aero.ft, dT=dT) / 288.15) / beta
-        delta = (1 - 0.0019812 * alt / 288.15) ** 5.255876 / b.power(beta, 3.5)
+        # ambient ratios, the Mach number only enters in the fuel flow
+        theta = self.aero.temperature(alt * self.aero.ft, dT=dT) / 288.15
+        delta = (1 - 0.0019812 * alt / 288.15) ** 5.255876
         ratio = (theta**3.3) / (delta**1.02)
         # Boeing Fuel Flow Method 2 (BFFM2) - DuBois & Paynter (2006)
-        ff_sl = (ffac / self.n_eng) * theta**3.8 / delta * beta
+        ff_sl = (ffac / self.n_eng) * theta**3.8 / delta * b.exp(0.2 * (M**2))
 
         return ff_sl, ratio
 
